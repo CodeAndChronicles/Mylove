@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>❤️ سنة وشهرين مع أجمل إنسانة ❤️</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  
+  <style>
+    /* ============ CSS Variables ============ */
+    :root {
+      --bg-deep:    #1a0a14;
+      --bg-mid:     #2e1020;
+      --bg-light:   #4a1830;
+      --accent:     #c9748a;
+      --accent-hot: #e8577a;
+      --gold:       #d4a574;
+      --cream:      #f5e6d3;
+      --text-main:  #f5e6d3;
+      --text-soft:  rgba(245, 230, 211, 0.7);
+      --glass-bg:   rgba(90, 30, 55, 0.4);
+      --glass-border: rgba(201, 116, 138, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'El Messiri', sans-serif;
+      background: radial-gradient(ellipse at 20% 50%, #3d1025 0%, #1a0a14 50%, #0d0508 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 16px;
+    }
+
+    /* ============ Particles ============ */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: particleRise linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes particleRise {
+      0%   { transform: translateY(0) translateX(0) scale(0.5); opacity: 0; }
+      15%  { opacity: 1; }
+      85%  { opacity: 0.6; }
+      100% { transform: translateY(-100vh) translateX(var(--drift)) scale(1.2); opacity: 0; }
+    }
+
+    /* ============ App Container ============ */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+
+    /* ============ Loader ============ */
+    .loader-screen {
+      position: fixed;
+      inset: 0;
+      background: #0d0508;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .loader-screen.hidden {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 1s ease, transform 1s ease, visibility 0s 1s;
+    }
+
+    #loaderHeart {
+      font-size: 72px;
+      color: var(--accent);
+      filter: drop-shadow(0 0 20px var(--accent-hot));
+      animation: pulse 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+
+    .loader-text {
+      color: var(--gold);
+      margin-top: 24px;
+      font-size: 1.3rem;
+      letter-spacing: 4px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    /* ============ Glass Card ============ */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 32px 64px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      padding: 36px 28px;
+      width: 100%;
+      color: var(--text-main);
+    }
+
+    /* ============ Views ============ */
+    .login-view, .message-view {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============ Hint Text ============ */
+    .hint-text {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ============ Password Input ============ */
+    .password-input {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--cream);
+      font-size: 1.2rem;
+      text-align: center;
+      outline: none;
+      border: 1px solid var(--glass-border);
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-family: 'El Messiri', sans-serif;
+      letter-spacing: 3px;
+      margin: 16px 0 20px;
+    }
+
+    .password-input::placeholder {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .password-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(201, 116, 138, 0.2);
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    /* ============ Buttons ============ */
+    .gentle-btn {
+      background: linear-gradient(135deg, var(--accent-hot), var(--accent));
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(232, 87, 122, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'El Messiri', sans-serif;
+    }
+
+    .gentle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(232, 87, 122, 0.6);
+    }
+
+    .gentle-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 12px rgba(232, 87, 122, 0.4);
+    }
+
+    .eternal-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--cream);
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-family: 'El Messiri', sans-serif;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0 12px;
+    }
+
+    .eternal-btn:hover {
+      background: rgba(201, 116, 138, 0.2);
+      box-shadow: 0 0 20px rgba(201, 116, 138, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ============ Toast Popup ============ */
+    .toast-popup {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(30, 8, 20, 0.92);
+      border: 1px solid rgba(232, 87, 122, 0.5);
+      color: var(--cream);
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 500;
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast-popup.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ============ Message View ============ */
+    .message-card {
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .message-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      text-align: center;
+      line-height: 1.5;
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.5px;
+    }
+
+    .typewriter-text {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0;
+      font-size: 1.15rem;
+      line-height: 2.2;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 20px 0;
+      border: 1px solid rgba(201, 116, 138, 0.15);
+      color: var(--text-main);
+      position: relative;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+    }
+
+    .typewriter-text::after {
+      content: '|';
+      color: var(--accent);
+      animation: blink 0.8s step-end infinite;
+      margin-right: 2px;
+    }
+
+    .typewriter-text.done::after {
+      display: none;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* ============ Forever Modal ============ */
+    .forever-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 5, 8, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .forever-overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .forever-modal {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px 48px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 40px rgba(201,116,138,0.15);
+    }
+
+    .forever-overlay.show .forever-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .forever-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(212, 165, 116, 0.5);
+    }
+
+    .forever-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      border-radius: 8px;
+      color: var(--text-soft);
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .forever-close:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 480px) {
+      .glass-card {
+        padding: 28px 18px;
+      }
+      .hint-text {
+        font-size: 1.3rem;
+      }
+      .message-title {
+        font-size: 1.5rem;
+      }
+      .typewriter-text {
+        font-size: 1rem;
+        padding: 18px;
+      }
+      .forever-modal {
+        padding: 32px 28px;
+      }
+      .forever-text {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particles -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- Loader Screen -->
+  <div id="loader" class="loader-screen">
+    <iconify-icon icon="ph:heart-straight-fill" id="loaderHeart"></iconify-icon>
+    <div class="loader-text">لحظة...</div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-container">
+    
+    <!-- Login View -->
+    <div id="loginView" class="login-view fade-in">
+      <div class="glass-card">
+        <div class="hint-text">
+          <iconify-icon icon="ph:key-duotone" style="color: var(--gold); font-size: 22px;"></iconify-icon>
+          Hint: اكتبي تاريخ ارتباطنا
+          <iconify-icon icon="ph:key-duotone" style="color: var(--gold); font-size: 22px;"></iconify-icon>
+        </div>
+        <input type="password" id="passwordInput" class="password-input" placeholder="كلمة السر" inputmode="numeric" autocomplete="off">
+        <button id="submitPassword" class="gentle-btn">
+          <iconify-icon icon="ph:heart-straight-fill" style="font-size: 24px;"></iconify-icon> دخول
+        </button>
+      </div>
+    </div>
+
+    <!-- Message View -->
+    <div id="messageView" class="message-view hidden-view">
+      <div class="glass-card message-card">
+        <div class="message-title">
+          سنة وشهرين مع أجمل إنسانة في حياتي
+        </div>
+        <div id="typewriterContainer" class="typewriter-text"></div>
+        <div class="love-footer">
+          <button id="eternalLoveBtn" class="eternal-btn">
+            <iconify-icon icon="ph:heart-straight-fill" style="color: var(--accent); font-size: 22px;"></iconify-icon>
+            اضغطي هنا
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Popup -->
+  <div id="errorToast" class="toast-popup">
+    <iconify-icon icon="ph:warning-circle" style="font-size:20px;"></iconify-icon>
+    جربي تاني يا حبيبتي
+  </div>
+
+  <!-- Forever Modal -->
+  <div id="foreverModal" class="forever-overlay">
+    <div class="forever-modal">
+      <iconify-icon icon="ph:heart-straight-fill" 
+        style="font-size:48px; color:var(--accent); filter:drop-shadow(0 0 16px var(--accent-hot));">
+      </iconify-icon>
+      <p class="forever-text">هفضل أحبك للأبد</p>
+      <button id="closeForever" class="forever-close">
+        <iconify-icon icon="ph:x" style="font-size:18px;"></iconify-icon>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ========== DOM Elements ==========
+      const loader = document.getElementById('loader');
+      const loginView = document.getElementById('loginView');
+      const messageView = document.getElementById('messageView');
+      const passwordInput = document.getElementById('passwordInput');
+      const submitBtn = document.getElementById('submitPassword');
+      const errorToast = document.getElementById('errorToast');
+      const typewriterContainer = document.getElementById('typewriterContainer');
+      const eternalBtn = document.getElementById('eternalLoveBtn');
+      const foreverModal = document.getElementById('foreverModal');
+      const closeForever = document.getElementById('closeForever');
+
+      // ========== Full Message ==========
+      const fullMessage = `كل سنة وإنتِ طيبة يا حبيبتي ❤️
+
+النهارده بقى لينا سنة وشهرين مع بعض، سنة وشهرين عدينا فيهم بحاجات كتير جدًا. زعلنا واتأذينا أوقات، وفرحنا وضحكنا أوقات أكتر، لكن في كل لحظة كنا مع بعض على الحلوة والمرة.
+
+الفترة دي كلها أكدتلي إن مستحيل أفارقك لأي سبب، ومستحيل أتخيل حياتي من غيرك. إحنا بقينا شبه بعض في حاجات كتير، والأهم إننا اتعلمنا إن الحب مش مجرد إن اتنين يفهموا بعض، الحب الحقيقي إن اتنين يكملوا بعض، ويسندوا بعض وقت الضعف قبل وقت الفرح.
+
+أنا مؤمن إن مهما كانت الظروف صعبة دلوقتي، فهي فترة وهتعدي. عايزك تستحملي كل الوجع والتعب اللي بتمري بيه، وتستحملي كل الضغوط، لأن بإذن الله هيجي اليوم اللي نبقى فيه مع بعض في بيت واحد، وحياة واحدة، ونعيش الأيام اللي بنحلم بيها سوا.
+
+مش عايزك تقلقي من أي حاجة، لأن طول ما إحنا متمسكين ببعض هنقدر نعدي أي حاجة. كل اللي نفسي فيه إننا نفضل سوا دايمًا، وما يفرقناش أي ظرف ولا أي شخص. نفسي نكمل السنتين مع بعض على خير، وبعدها سنين وسنين أكتر، لحد ما نبقى بيت واحد وقلب واحد وروح واحدة.
+
+أحبك جدًا، وأنتِ أغلى حاجة في حياتي. بخاف عليكي وبخاف أخسرك، ومش مستعد أبدًا إن ده يحصل.
+
+أتمنى تكوني حسيتي بكل كلمة زي ما خرجت من قلبي وأنا بكتبها ليكي.
+
+أحبك ❤️`;
+
+      const CORRECT_PASSWORD = "242025";
+
+      // ========== Hide Loader ==========
+      function hideLoader() {
+        setTimeout(() => {
+          loader.classList.add('hidden');
+        }, 1200);
+      }
+
+      // ========== Typewriter Effect ==========
+      function startTypewriter(text, element) {
+        element.textContent = '';
+        element.classList.remove('done');
+        let index = 0;
+        const speed = 28;
+        function type() {
+          if (index < text.length) {
+            element.textContent += text.charAt(index);
+            index++;
+            setTimeout(type, speed);
+          } else {
+            element.classList.add('done');
+          }
+        }
+        type();
+      }
+
+      // ========== Show Message View ==========
+      function showMessageView() {
+        loginView.classList.add('hidden-view');
+        messageView.classList.remove('hidden-view');
+        messageView.classList.add('fade-in');
+        startTypewriter(fullMessage, typewriterContainer);
+      }
+
+      // ========== Toast ==========
+      function showToast() {
+        errorToast.classList.add('show');
+        setTimeout(() => errorToast.classList.remove('show'), 3000);
+      }
+
+      // ========== Password Check ==========
+      function checkPassword() {
+        const entered = passwordInput.value.trim();
+        if (entered === CORRECT_PASSWORD) {
+          showMessageView();
+        } else {
+          showToast();
+        }
+      }
+
+      // ========== Event Listeners ==========
+      submitBtn.addEventListener('click', checkPassword);
+      passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          checkPassword();
+        }
+      });
+
+      eternalBtn.addEventListener('click', () => {
+        foreverModal.classList.add('show');
+      });
+
+      closeForever.addEventListener('click', () => {
+        foreverModal.classList.remove('show');
+      });
+
+      foreverModal.addEventListener('click', (e) => {
+        if (e.target === foreverModal) foreverModal.classList.remove('show');
+      });
+
+      // ========== Create Particles ==========
+      function createParticles() {
+        const container = document.getElementById('floatingHearts');
+        for (let i = 0; i < 35; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const size = Math.random() * 4 + 2;
+          const isGold = Math.random() > 0.6;
+          p.style.cssText = `
+            width: ${size}px;
+            height: ${size}px;
+            left: ${Math.random() * 100}%;
+            bottom: ${Math.random() * 20}%;
+            background: ${isGold ? 'var(--gold)' : 'var(--accent)'};
+            box-shadow: 0 0 ${size * 3}px ${isGold ? 'var(--gold)' : 'var(--accent-hot)'};
+            animation-duration: ${Math.random() * 10 + 8}s;
+            animation-delay: ${Math.random() * 6}s;
+            --drift: ${(Math.random() - 0.5) * 80}px;
+          `;
+          container.appendChild(p);
+        }
+      }
+
+      // ========== Init ==========
+      window.addEventListener('load', () => {
+        createParticles();
+        hideLoader();
+      });
+
+      loginView.classList.remove('hidden-view');
+    })();
+  </script>
+</body>
+</html>
